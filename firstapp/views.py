@@ -1,5 +1,14 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from fdatetime import date
+
+
+def get_date(request):
+    today = date.today()
+    template = "<html>"\
+            f"Today's date is {today}"\
+            "<html>"
+    return HttpResponse(content=template)
 
 def index(request):
     # Create a simple html page as a string
