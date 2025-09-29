@@ -1,13 +1,12 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from fdatetime import date
-
+from datetime import date
 
 def get_date(request):
     today = date.today()
-    template = "<html>"\
-            f"Today's date is {today}"\
-            "<html>"
+    template = "<html>" \
+                f"Today's date is {today}" \
+               "</html>"
     return HttpResponse(content=template)
 
 def index(request):
